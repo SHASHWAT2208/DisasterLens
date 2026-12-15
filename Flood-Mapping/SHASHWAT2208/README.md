@@ -1,33 +1,72 @@
-# FloodMapper – Individual Contributor Workspace
 
-## About This Work
+# STURM-Flood Dataset Exploration
 
-This workspace is for my contribution to the FloodMapper project. The goal is to explore satellite images and understand how they can be used to identify areas affected by floods.
+## About
 
-I’ll start by getting familiar with the dataset, looking at sample images, and understanding how flooded and non-flooded regions differ. Based on what I learn, I’ll gradually explore simple machine learning approaches for flood mapping.
+This folder contains my contribution for **DisasterLens Issue #41 – Acquire and Explore the Dataset**.
 
-## What I Plan to Do
+The purpose of this work is to explore the STURM-Flood dataset and understand its satellite images, GeoTIFF files, raster properties and flood masks.
 
-- Explore the available satellite images and understand the dataset structure.
-- Check image sizes, formats, and available labels.
-- Visualize a few images to get a better understanding of the data.
-- Prepare the images for further analysis.
-- Experiment with a basic flood classification approach.
-- Evaluate the results using suitable metrics such as accuracy, precision, recall, and F1-score.
+## Files
 
-## Dataset Sources
+- `flood_mapping.ipynb` – Jupyter notebook for dataset exploration and visualization.
 
-I’ll be referring to the following publicly available datasets:
+## Dataset
 
-- [Satellite Imagery Dataset for Flood Mapping – Kaggle](https://www.kaggle.com/datasets/cosmicvoyager06/satellite-imagery-dataset-for-flood-mapping)
-- [Flood Dataset – Zenodo](https://zenodo.org/records/12748983)
+The STURM-Flood dataset is available here:
 
-The datasets will be downloaded and used locally. Large dataset files and model weights will not be uploaded to this repository.
+- [Download dataset from Zenodo](https://zenodo.org/records/12748983)
+- [Research paper](https://doi.org/10.1080/20964471.2025.2458714)
 
-## Notebook
+Download and extract the dataset separately. Place the extracted files inside a folder named `data` next to the notebook.
 
-The `flood_mapping_exploration.ipynb` notebook contains my initial work on inspecting the dataset, checking image properties, and visualizing sample satellite images.
+The dataset itself is not included in this repository.
 
-## Future Improvements
+## Requirements
 
-Once the initial exploration is complete, I plan to work on image preprocessing and try a simple baseline model. I’ll update this workspace as the experiments and understanding of the dataset develop.
+Install the required Python libraries:
+
+```bash
+pip install numpy pandas matplotlib rasterio jupyter
+```
+
+## How to Run
+
+1. Download and extract the STURM-Flood dataset.
+2. Place the extracted dataset inside a folder named `data`.
+3. Install the required libraries.
+4. Open a terminal in this folder.
+5. Start Jupyter Notebook:
+
+```bash
+jupyter notebook
+```
+
+6. Open `flood_mapping.ipynb` and run the cells.
+
+## What I Explored
+
+The notebook covers the following tasks:
+
+1. Finding GeoTIFF and CSV files.
+2. Checking available dataset metadata.
+3. Inspecting raster dimensions and band counts.
+4. Checking data types, CRS and NoData values.
+5. Displaying sample raster bands.
+6. Finding possible flood mask files.
+7. Examining pixel values in masks.
+8. Visualizing masks and pixel-value distributions.
+9. Checking whether two rasters share the same grid.
+
+## Notes
+
+- Band information should be verified using the official dataset metadata.
+- Possible mask files should be checked before treating them as ground-truth labels.
+- Image-mask pairs should be verified before comparing them.
+- NoData pixels should be excluded from mask statistics.
+- This contribution focuses on dataset exploration and visualization, not model training.
+
+## References
+
+- [STURM-Flood Dataset – Zenodo](https://zenodo.org/records/12748983)
+- [STURM-Flood Research Paper (2025)](https://doi.org/10.1080/20964471.2025.2458714)
